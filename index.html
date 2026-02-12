@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Una sorpresa mágica 💌</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Dancing+Script:wght@700&family=Great+Vibes&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --romantic-red: #ff2a6d;
+      --vibrant-pink: #ff007f;
+      --gold: #ffd700;
+      --bg-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Fondo animado con burbujas de color */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(45deg, #ff3e6d, #ff8a00, #e52e71, #9b51e0);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .mouse-glow {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      transform: translate(-50%, -50%);
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 95%;
+      max-width: 550px;
+      perspective: 1000px;
+    }
+
+    /* Estilo de la Carta Colorida */
+    .card {
+      background: white;
+      padding: 3rem 2rem;
+      border-radius: 25px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      position: relative;
+      transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      max-height: 85vh;
+      overflow-y: auto;
+      border: 5px solid transparent;
+      background-clip: padding-box;
+      /* Borde arcoiris */
+      border-image: linear-gradient(to right, #ff3e6d, #ff8a00) 1;
+    }
+
+    .hidden { display: none; opacity: 0; transform: scale(0.8) translateY(50px); }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      background: linear-gradient(45deg, #ff007f, #ff8a00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .letter-body {
+      font-family: 'Caveat', cursive;
+      font-size: 1.7rem;
+      line-height: 1.5;
+      color: #444;
+      text-align: left;
+    }
+
+    .letter-body p { margin-bottom: 1.2rem; }
+
+    .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      text-align: right;
+      color: var(--vibrant-pink);
+      margin-top: 1rem;
+    }
+
+    /* Caja de Login mas viva */
+    .login-box {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 3rem;
+      border-radius: 30px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      border: 3px solid var(--vibrant-pink);
+    }
+
+    .login-box h2 { font-size: 2.2rem; color: #333; margin-bottom: 1rem; }
+
+    input {
+      background: #fff0f5;
+      border: 2px solid #ffc0cb;
+      padding: 12px;
+      border-radius: 15px;
+      color: #333;
+      font-size: 1.3rem;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus { border-color: var(--vibrant-pink); box-shadow: 0 0 10px rgba(255,0,127,0.2); }
+
+    button {
+      background: linear-gradient(45deg, #ff007f, #ff8a00);
+      color: white;
+      border: none;
+      padding: 14px 45px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    button:hover { transform: scale(1.1); box-shadow: 0 10px 20px rgba(255,0,127,0.4); }
+
+    /* Partículas de Colores */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      animation: floatUp 4s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2) rotate(720deg); opacity: 0; }
+    }
+
+    .card::-webkit-scrollbar { width: 8px; }
+    .card::-webkit-scrollbar-thumb { background: var(--vibrant-pink); border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+  <div id="ambient-canvas"></div>
+  <div class="mouse-glow" id="glow"></div>
+
+  <div class="envelope-wrapper">
+    <div id="loginSection" class="login-box">
+      <h2 style="font-family: 'Great Vibes'; font-size: 3rem; color: #ff007f;">¡Hola, CRANEA! 🗝️</h2>
+      <p style="margin-bottom: 1rem; color: #555;">La sorpresa está a una palabra de distancia...</p>
+      <input type="password" id="passCode" placeholder="Ingresa la contraseña..." autocomplete="off">
+      <button onclick="revealLetter()">¡Abrir Regalo! 🍭</button>
+    </div>
+
+    <div id="letterSection" class="card hidden">
+      <h1>Feliz San Valentín</h1>
+      
+      <div class="letter-body">
+        <p>Hola.</p>
+        <p>Si estás leyendo esto, de alguna manera improbable encontraste la contraseña. No sé cómo lo hiciste. Tal vez fue suerte, lógica, magia… o simplemente me conoces demasiado.</p>
+        <p>Igual perdón por lo tedioso. Tenía que ser así. Las cosas importantes a veces necesitan un pequeño laberinto.</p>
+        <p>Escribo esto un día antes y no sé qué versión del mañana lo estará leyendo. Es extraño hablarle al futuro como si ya hubiera pasado. Quizá lo lees el viernes en la noche. El tiempo es raro cuando se guarda en un archivo.</p>
+        <p>Me gustó mucho hacer esto. Más de lo que pensé. Mi escritorio ahora es un desastre: cables cruzados, manchas, piezas fuera de lugar… pero todo tiene sentido porque nació de una intención bonita.</p>
+        <p>Creo que eso es lo que más me gusta: saber que nos damos el tiempo para crear cosas que no eran necesarias… pero sí importantes.</p>
+        <p>Gracias por existir en el lugar exacto donde coincidimos.</p>
+        <p>Y feliz San Valentín.</p>
+      </div>
+
+      <div class="signature">Mwak ❤️</div>
+    </div>
+  </div>
+
+  <audio id="loveSong" loop>
+    <source src="Amar Como Tú - Steven Universe (Letra)..mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const glow = document.getElementById('glow');
+    
+    document.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
+    function revealLetter() {
+      const val = document.getElementById('passCode').value.trim().toLowerCase();
+      
+      if(val === "icbc") {
+        const login = document.getElementById('loginSection');
+        const letter = document.getElementById('letterSection');
+        const song = document.getElementById('loveSong');
+
+        login.style.opacity = '0';
+        login.style.transform = 'scale(0.5) rotate(10deg)';
+        
+        setTimeout(() => {
+          login.classList.add('hidden');
+          letter.classList.remove('hidden');
+          setTimeout(() => {
+            letter.style.opacity = '1';
+            letter.style.transform = 'scale(1) translateY(0)';
+          }, 50);
+          
+          song.volume = 0.4;
+          song.play();
+          
+          // Explosión inicial de confeti
+          for(let i=0; i<50; i++) {
+            setTimeout(createParticle, i * 20);
+          }
+          // Lluvia constante
+          setInterval(createParticle, 400);
+        }, 600);
+      } else {
+        alert("TU PUEDES");
+      }
+    }
+
+    function createParticle() {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const symbols = ['❤️', '💗', '✨', '🎈', '🌈', '🍭', '🌸', '💎'];
+      p.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.fontSize = (Math.random() * 25 + 15) + 'px';
+      p.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      
+      // Colores aleatorios para el resplandor
+      const colors = ['#ff007f', '#ff8a00', '#9b51e0', '#00d2ff'];
+      p.style.textShadow = `0 0 10px ${colors[Math.floor(Math.random() * colors.length)]}`;
+      
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 4000);
+    }
+
+    window.onload = () => document.getElementById('passCode').focus();
+  </script>
+</body>
+</html>
